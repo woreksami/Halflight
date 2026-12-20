@@ -1,0 +1,281 @@
+/* Halflight's own look, over VODKA's layout rules: one horizon line, and a moon that marks where you are.
+ * Nothing slants and nothing is set in italics or capitals. */
+:root {
+  --sk: 0deg;
+  --slab: linear-gradient(180deg, #ffffff, #cfcfcf);
+  --head: 560 26px/32px Archivo, var(--font-sans);
+  --moon: #ffffff;
+}
+
+/* ---------------------------------------------------------------- top bar */
+.brand b { font: 620 21px/1 Archivo, system-ui; font-stretch: 116%; letter-spacing: -0.02em; }
+.nv { font: 560 15.5px/1 var(--font-sans); font-stretch: 100%; text-transform: none; padding: 0 16px; }
+.nv[aria-selected='true'] { color: var(--fg); font-weight: 680; }
+.top.compact-links .nv { font-size: 14.5px; padding-inline: 11px; }
+.top.compact-links .brand b { font-size: 19px; }
+.top .nav::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 4px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong) 12% 88%, transparent);
+}
+.slab {
+  inset-block: auto 5px;
+  width: var(--w, 0);
+  height: 26px;
+  border-radius: 0;
+  transform: translateX(var(--x, 0));
+  background:
+    radial-gradient(circle at 50% 100%, var(--moon) 0 5.5px, transparent 6.3px),
+    radial-gradient(ellipse 34px 22px at 50% 100%, color-mix(in srgb, var(--accent) 42%, transparent), transparent);
+  transition: transform 0.45s var(--ease), width 0.45s var(--ease);
+}
+.top .rail-link {
+  height: 34px;
+  border-radius: 17px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: var(--fg);
+  transform: none;
+}
+.top .rail-link:hover { filter: none; transform: none; background: color-mix(in srgb, var(--fg) 10%, transparent); }
+.top .rail-link > * { transform: none; }
+.top .rail-link-text strong { font: 560 13px/1.1 var(--font-sans); text-transform: none; }
+
+/* ------------------------------------------------- section tabs of System */
+.tabs { border-color: transparent; background: linear-gradient(90deg, transparent, var(--border) 6% 94%, transparent) bottom / 100% 1px no-repeat; }
+.tab { font-weight: 560; padding-inline: 4px; }
+.ul {
+  height: 18px;
+  border-radius: 0;
+  background: radial-gradient(circle at 50% 100%, var(--moon) 0 4.5px, transparent 5.2px),
+    radial-gradient(ellipse 26px 16px at 50% 100%, color-mix(in srgb, var(--accent) 40%, transparent), transparent);
+}
+
+/* --------------------------------------------- settings: categories beside */
+.settings-shell {
+  display: grid;
+  grid-template: minmax(0, 1fr) / 196px minmax(0, 1fr);
+  padding-inline-start: max(0px, calc(var(--gutter) - 14px));
+}
+.settings-shell .tabs { flex-direction: column; align-items: stretch; gap: 10px; height: auto; min-height: 0; padding: 18px 0 18px; background: none; }
+.settings-shell .tabs .search-wrap { order: -1; align-self: stretch; width: auto; height: 36px; margin-inline-start: 14px; }
+.settings-shell .tabs .search-wrap .input { height: 36px; border-radius: 18px; }
+.settings-shell .tab-track { flex-direction: column; gap: 1px; margin: 4px 0 0; overflow: hidden auto; }
+.settings-shell .ul { display: none; }
+.settings-shell .tab {
+  height: 40px;
+  flex: none;
+  padding-inline: 46px 10px;
+  border-radius: 0 20px 20px 0;
+  text-align: start;
+}
+:dir(rtl) .settings-shell .tab { border-radius: 20px 0 0 20px; }
+/* Every category is a piece of horizon. The moon is up over the open one. */
+.settings-shell .tab::before, .settings-shell .tab::after { content: ''; position: absolute; inset-inline-start: 14px; width: 20px; }
+.settings-shell .tab::before { top: 25px; height: 1.5px; border-radius: 1px; background: var(--border-strong); }
+.settings-shell .tab::after {
+  top: 15px;
+  height: 10px;
+  background: radial-gradient(circle at 50% 100%, var(--moon) 0 6px, transparent 6.8px);
+  clip-path: inset(0);
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform 0.35s var(--ease), opacity 0.2s;
+}
+.settings-shell .tab:hover { background: color-mix(in srgb, var(--fg) 5%, transparent); }
+.settings-shell .tab[aria-selected='true'] { font-weight: 680; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 17%, transparent), transparent); }
+.settings-shell .tab[aria-selected='true']::before { background: var(--accent); }
+.settings-shell .tab[aria-selected='true']::after { transform: none; opacity: 1; }
+.settings-shell .pf { align-self: stretch; max-width: none; height: 36px; margin-inline-start: 14px; border-radius: 18px; }
+#settings-profile-bar:popover-open { inset: auto auto 84px max(16px, var(--gutter)); border-radius: 16px; }
+.settings-scroll { padding: 22px var(--gutter) 24px 30px; }
+:dir(rtl) .settings-scroll { padding: 22px 30px 24px var(--gutter); }
+
+/* ------------------------------------------------------- headline, presets */
+.verdict h1, .page-head h1, #breadcrumb strong, #canvas #runtime-section > .card-head:first-child .card-title {
+  font: var(--head);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+.verdict { margin-bottom: 16px; }
+.looks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  height: 132px;
+  padding: 0;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: 16px;
+  color: #f2f2f2;
+  background:
+    linear-gradient(#ffffff73, #ffffff73) 0 84px / 100% 1px no-repeat,
+    linear-gradient(#1b1b1b, #0f0f0f) 0 84px / 100% 48px no-repeat,
+    linear-gradient(#141414, #232323 62%, #3d3d3d) 0 0 / 100% 84px no-repeat;
+}
+.looks .look {
+  position: relative;
+  min-height: 0;
+  padding: 94px 4px 0;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  color: rgb(242 242 242 / 0.82);
+  text-align: center;
+  transform: none;
+}
+.looks button.look:hover:enabled { background: linear-gradient(transparent, #ffffff14 84px, transparent); }
+.looks :is(.look, .look.custom, button.look)[aria-checked='true'],
+.looks button.look[aria-checked='true']:hover:enabled { background: none; color: #f2f2f2; box-shadow: none; }
+.looks .look.custom { display: block; min-width: 0; align-content: center; padding-inline: 4px; color: rgb(242 242 242 / 0.82); }
+.looks .look.custom:not([aria-checked='true']) { box-shadow: none; }
+.look span { font: 560 14.5px/1.15 var(--font-sans); font-stretch: 100%; letter-spacing: 0; transform: none; }
+.look[aria-checked='true'] span { font-weight: 700; }
+.looks .look:focus-visible { outline-offset: -5px; border-radius: 14px; }
+/* As on the home screen, the moon stands higher with each step in quality. */
+.look i { position: absolute; inset: 0 0 auto; height: 84px; overflow: hidden; pointer-events: none; }
+.look i::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 14px);
+  bottom: var(--up, -14px);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.6);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.look:nth-child(2) { --up: -2px; }
+.look:nth-child(3) { --up: 13px; }
+.look:nth-child(4) { --up: 30px; }
+.look[aria-checked='true'] i::before { background: linear-gradient(#ffffff, #c4c4c4); box-shadow: 0 0 34px 10px #ffffff40; }
+.look[aria-checked='true']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 87px;
+  width: 44px;
+  height: 3px;
+  margin-left: -22px;
+  border-radius: 2px;
+  background: #d9d9d9;
+  opacity: 0.75;
+}
+
+/* ------------------------------------------------------------------- rows */
+#settings-content .settings-group > h2 { font: var(--head); font-size: 20px; }
+#settings-content .adv-section-title, .card-head .card-title { font-weight: 640; font-size: 15px; color: var(--accent); }
+
+#settings-content .setting-row { min-height: 52px; border-radius: 0; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--border) 62%, transparent); }
+#settings-content .setting-row.focused {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--accent) 55%, transparent);
+}
+#settings-content .setting-label { font-size: 15.5px; }
+.row-tag, .fit-badge, .runtime-tag { border-radius: 10px; padding-inline: 9px; }
+
+/* A value opens one plain list, drawn by us where the web view can. */
+#settings-content .picker { width: 208px; height: 38px; border-radius: 12px; }
+.picker .step, .pips { display: none; }
+.choice { justify-content: flex-start; padding: 0 38px 0 14px; border-radius: 12px; font-weight: 560; }
+:dir(rtl) .choice { padding: 0 14px 0 38px; }
+.choice::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 16px;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--fg-muted);
+  border-width: 0 1.75px 1.75px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.app-frame select, .app-frame select::picker(select) { appearance: base-select; }
+.app-frame select::picker-icon { color: var(--fg-muted); }
+.app-frame select::picker(select) {
+  margin-block: 6px;
+  padding: 6px;
+  max-height: 340px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.45);
+  scrollbar-width: thin;
+}
+.app-frame option { min-height: 36px; padding: 0 12px; gap: 10px; align-items: center; border-radius: 11px; color: var(--fg); font: 500 15px/1.2 var(--font-sans); }
+.app-frame option:is(:hover, :focus) { background: var(--surface-hover); outline: 0; }
+.app-frame option:checked { font-weight: 660; }
+.app-frame option::checkmark {
+  content: '';
+  width: 14px;
+  height: 8px;
+  background: radial-gradient(circle at 50% 100%, var(--moon) 0 5.5px, transparent 6.2px);
+  border-bottom: 1.5px solid var(--accent);
+}
+.app-frame option:disabled { opacity: 0.45; }
+
+/* The knob is the moon: bright and over the line when on. */
+.switch-track { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--border-strong); }
+.switch-track::after { background: var(--fg-muted); transition: transform 0.25s var(--ease), background 0.2s, box-shadow 0.2s; }
+.switch input:checked + .switch-track { background: color-mix(in srgb, var(--accent) 34%, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.switch input:checked + .switch-track::after { background: var(--moon); box-shadow: 0 0 12px 1px color-mix(in srgb, var(--accent) 60%, transparent); }
+#settings-content .slider-input::-webkit-slider-runnable-track { height: 3px; }
+#settings-content .slider-input::-webkit-slider-thumb { margin-top: -7.5px; background: var(--moon); }
+
+#row-console .segmented { padding: 3px; gap: 2px; border-radius: 19px; background: var(--surface); }
+#row-console .seg-btn > * { transform: none; }
+#row-console .seg-btn { height: 32px; border-radius: 16px; background: none; font-size: 14.5px; }
+
+.sub-link, .btn, .btn.sm { border-radius: 18px; }
+.btn.primary { border-radius: 18px; }
+
+/* ------------------------------------------------------------- side panel */
+#row-info, .side-card, #inspector-notes .callout { background: none; box-shadow: none; border-radius: 0; padding: 2px 0 4px 20px; border-inline-start: 1px solid var(--border-strong); }
+:dir(rtl) :is(#row-info, .side-card, #inspector-notes .callout) { padding: 2px 20px 4px 0; }
+#row-info h2, .side-card h2 { font: 620 18px/1.25 var(--font-sans); font-stretch: 106%; }
+.inspector .settings-tools { padding-inline-start: 20px; }
+
+/* ------------------------------------------------- saves, mods and system */
+.page-head { padding-bottom: 14px; }
+.fact-mark { border-radius: 50%; transform: none; background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+.fact-mark svg { transform: none; }
+.saves-page #saves-heading.save-current { background: none; box-shadow: none; padding: 0 0 14px; }
+#canvas .system-hardware dd { font-weight: 600; }
+
+/* ------------------------------------------------------------- bottom bar */
+.actionbar { background: none; border: 0; position: relative; }
+.actionbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong) 25%, color-mix(in srgb, var(--accent) 75%, transparent) calc(100% - var(--gutter) - 110px), transparent);
+}
+.app-frame[data-home] .actionbar::before { display: none; }
+.actionbar .rail-update-btn { background: none; padding: 0 16px 0 0; border-radius: 0; border-inline-end: 1px solid var(--border-strong); }
+.actionbar .rail-update-btn:hover:enabled { background: none; }
+.actionbar .rail-update-btn.has-update { padding: 0 16px; border: 0; border-radius: 18px; }
+#rail-status-text { font-weight: 620; }
+#topbar-launch, #launch-more { height: 50px; transform: none; }
+#topbar-launch { min-width: 168px; border-radius: 25px 6px 6px 25px; font: 640 19px/1 Archivo, var(--font-sans); font-stretch: 112%; text-transform: none; }
+#launch-more { width: 46px; border-radius: 6px 25px 25px 6px; }
+:dir(rtl) #topbar-launch { border-radius: 6px 25px 25px 6px; }
+:dir(rtl) #launch-more { border-radius: 25px 6px 6px 25px; }
+#topbar-launch > * { transform: none; }
+#topbar-launch svg { width: 18px; height: 18px; }
+#launch-more svg { transform: rotate(180deg); }
+.action-menu { border-radius: 16px; }
+.action-menu button { border-radius: 11px; }
+
+@media (max-width: 1000px) {
+  .settings-shell { grid-template-columns: 172px minmax(0, 1fr); }
+  .settings-shell .tabs .pf { max-width: none; }
+  .settings-shell .tabs .search-wrap { width: auto; }
+  .settings-scroll { padding-inline-start: 22px; }
+  #settings-content .picker { width: 176px; }
+  .look span { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .slab, .ul, .settings-shell .tab::after { transition: none; } }

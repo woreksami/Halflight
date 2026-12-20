@@ -1,0 +1,19 @@
+/* Halflight's one look: obsidian. Every surface, border, ink and control uses these 14 colours.
+ * The in-game panels carry the same ones (crates/larp-overlay/src/theme.rs). */
+:root {
+  color-scheme: dark;
+  --bg: #0c0c0c;
+  --bg-elevated: #121212;
+  --surface: #181818;
+  --surface-hover: #222222;
+  --border: #262626;
+  --border-strong: #3e3e3e;
+  --fg: #f2f2f2;
+  --fg-muted: #a3a3a3;
+  --fg-subtle: #6e6e6e;
+  --accent: #f5f5f5;
+  --accent-fg: #0c0c0c;
+  --ok: #7fa68a;
+  --warn: #bfa06c;
+  --danger: #bf7575;
+}
